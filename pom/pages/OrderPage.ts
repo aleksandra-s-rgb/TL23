@@ -4,6 +4,7 @@ import { Order } from '../atoms/Order'
 import { Error } from '../atoms/Error'
 import { AuthorizedPage } from './AuthorizedPage'
 import { Locator, Page } from '@playwright/test'
+import { SERVICE_URL } from '../../config/env-data'
 
 export class OrderPage extends AuthorizedPage {
   readonly page: Page
@@ -51,6 +52,10 @@ export class OrderPage extends AuthorizedPage {
   }
 
   async getOrderId(): Promise<number> {
-    return Number((await(this.notificationPopupText.innerText())).split(':')[1].trim())
+    return Number((await this.notificationPopupText.innerText()).split(':')[1].trim())
+  }
+
+  async goto(): Promise<void> {
+    await this.page.goto(SERVICE_URL)
   }
 }
