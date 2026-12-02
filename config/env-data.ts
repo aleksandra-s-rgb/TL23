@@ -7,7 +7,7 @@ if (process.env.CI !== 'true') {
   console.log('Running in CI environment')
 }
 
-const requiredVars = ['URL', 'TEST_USERNAME', 'TEST_PASSWORD']
+const requiredVars = ['URL', 'TEST_USERNAME', 'TEST_PASSWORD', 'BASE_API']
 
 // Check for missing variables
 requiredVars.forEach((varName) => {
@@ -19,3 +19,7 @@ requiredVars.forEach((varName) => {
 export const SERVICE_URL: string = process.env.URL!
 export const USERNAME: string = process.env.TEST_USERNAME!
 export const PASSWORD: string = process.env.TEST_PASSWORD!
+export const BASE_API: string = process.env.BASE_API!
+
+export const loginPath = '/login/student'
+export const orderPath = '/orders'

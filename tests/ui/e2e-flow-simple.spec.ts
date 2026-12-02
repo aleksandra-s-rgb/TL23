@@ -1,4 +1,4 @@
-import { test } from '@playwright/test'
+import { test } from '../../fixtures/delivery.fixture'
 import { faker } from '@faker-js/faker/locale/en'
 import { PASSWORD, USERNAME } from '../../config/env-data'
 import { LoginPage } from '../../pom/pages/LoginPage'
@@ -28,5 +28,21 @@ test.describe('All tests TL-17.1 - TL-17.2', async () => {
     await orderCreationPage.phoneField.checkVisible()
     await orderCreationPage.commentField.checkVisible()
     // verify at least few elements on the order creation page
+  })
+
+  test('TL-23.1 verify order creation page', async ({ OrderCreation }) => {
+    await OrderCreation.statusButton.checkVisible()
+    await OrderCreation.usernameField.checkVisible()
+    await OrderCreation.phoneField.checkVisible()
+    await OrderCreation.commentField.checkVisible()
+  })
+
+  test('TL-23.2 verify order creation page', async ({ OrderCreation, orderId }) => {
+    console.log(orderId)
+
+    await OrderCreation.statusButton.checkVisible()
+    await OrderCreation.usernameField.checkVisible()
+    await OrderCreation.phoneField.checkVisible()
+    await OrderCreation.commentField.checkVisible()
   })
 })
