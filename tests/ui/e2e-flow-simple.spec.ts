@@ -3,8 +3,9 @@ import { faker } from '@faker-js/faker/locale/en'
 import { PASSWORD, USERNAME } from '../../config/env-data'
 import { LoginPage } from '../../pom/pages/LoginPage'
 import { OrderPage } from '../../pom/pages/OrderPage'
+import { expect } from '@playwright/test'
 
-test.describe('All tests TL-17.1 - TL-17.2', async () => {
+test.describe('All tests', async () => {
   test('TL-17.1 signIn button disabled when incorrect data inserted', async ({ page }) => {
     const loginPage = new LoginPage(page)
     await loginPage.open()
@@ -38,11 +39,33 @@ test.describe('All tests TL-17.1 - TL-17.2', async () => {
   })
 
   test('TL-23.2 verify order creation page', async ({ OrderCreation, orderId }) => {
-    console.log(orderId)
-
     await OrderCreation.statusButton.checkVisible()
     await OrderCreation.usernameField.checkVisible()
     await OrderCreation.phoneField.checkVisible()
     await OrderCreation.commentField.checkVisible()
+    await OrderCreation.statusButton.click()
+    await OrderCreation.statusInput.fill(orderId)
+    await OrderCreation.trackButton.click()
+
+    await expect(OrderCreation.page.getByTestId('customerName-value')).toHaveText('testCustomer')
+    await expect(OrderCreation.page.getByTestId('customerPhone-value')).toHaveText('12345678')
+    await expect(OrderCreation.page.getByTestId('comment-value')).toHaveText('test')
+  })
+
+  test('TL-23.4 create an order', async ({ OrderCreation }) => {
+    await OrderCreation.usernameField.checkVisible()
+    await OrderCreation.phoneField.checkVisible()
+    await OrderCreation.commentField.checkVisible()
+    await OrderCreation.createOrder('Alice', 55664738, 'Make an order')
+    const orderId: number = await OrderCreation.getOrderId()
+    const orderIdString: string = String(orderId)
+    await OrderCreation.closeOrderPopupButton.click()
+    await OrderCreation.statusButton.click()
+    await OrderCreation.statusInput.fill(orderIdString)
+    await OrderCreation.trackButton.click()
+
+    await expect(OrderCreation.page.getByTestId('customerName-value')).toHaveText('Alice')
+    await expect(OrderCreation.page.getByTestId('customerPhone-value')).toHaveText('55664738')
+    await expect(OrderCreation.page.getByTestId('comment-value')).toHaveText('Make an order')
   })
 })

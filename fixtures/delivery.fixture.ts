@@ -1,4 +1,4 @@
-import { Page, Route, test as base } from '@playwright/test'
+import { Route, test as base } from '@playwright/test'
 import { BASE_API, loginPath, orderPath, PASSWORD, SERVICE_URL, USERNAME } from '../config/env-data'
 import { OrderPage } from '../pom/pages/OrderPage'
 import { LoginPage } from '../pom/pages/LoginPage'
@@ -16,22 +16,9 @@ type Fixtures = {
   deliveredOrderResponseMock: void
 }
 
-const user = {
-  age: 18,
-  name: 'Peter',
-  custom: () => {
-
-  }
-
-}
-user.custom()
 
 export const test = base.extend<Fixtures>({
-  /* testFixture: async(_,use)=>{
-    console.log('fixture used')
-    const result = 1 + 1;
-    await use({result})
-  },*/
+
 
   auth: async ({ request }, use) => {
     // Authorization fixture: Fetch JWT and provide it
@@ -106,7 +93,7 @@ export const test = base.extend<Fixtures>({
     await use(orderId)
   },
 
-  deliveredOrderResponseMock: async ({OrderCreation}, use) => {
+  deliveredOrderResponseMock: async ({ OrderCreation }, use) => {
     await OrderCreation.page.route(
       `${BASE_API}/orders/${deliveredOrderResponse.id}**`,
       async (route: Route) => {
@@ -119,7 +106,7 @@ export const test = base.extend<Fixtures>({
     )
     console.log('delivered order response mock is used')
     await use()
-  }
+  },
 })
 
 

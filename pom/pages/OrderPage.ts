@@ -15,7 +15,6 @@ export class OrderPage extends AuthorizedPage {
   readonly orderPopup: Order
   readonly nameFieldError: Error
   readonly phoneFieldError: Error
-  readonly searchOrderInput: Input
   readonly searchButton: Button
   readonly notificationPopupText: Locator
   readonly statusInput: Input
@@ -33,7 +32,6 @@ export class OrderPage extends AuthorizedPage {
     this.orderPopup = new Order(page, 'orderSuccessfullyCreated-popup')
     this.nameFieldError = new Error(page, 'username-input-error')
     this.phoneFieldError = new Error(page, 'phone-input-error')
-    this.searchOrderInput = new Input(page, 'searchOrder-input')
     this.searchButton = new Button(page, 'searchOrder-submitButton')
     this.notificationPopupText = this.page.locator('span.notification-popup__text')
     this.statusInput = new Input(page, 'searchOrder-input')
