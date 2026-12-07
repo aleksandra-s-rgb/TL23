@@ -20,15 +20,6 @@ const createdOrderResponse = {
   id: 21274,
 }
 
-/*const deliveredOrderResponse = {
-  status: 'DELIVERED',
-  courierId: null,
-  customerName: 'Delivered test order',
-  customerPhone: '5551234',
-  comment: 'Delivered order test',
-  id: 42424,
-}*/
-
 test.describe('All tests TL_22', async () => {
   test('TL-22.1 mocked signIn test', async ({ page }) => {
     const loginPage = new LoginPage(page)

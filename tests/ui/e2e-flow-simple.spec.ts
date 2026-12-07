@@ -1,10 +1,9 @@
 import { test } from '../../fixtures/delivery.fixture'
 import { faker } from '@faker-js/faker/locale/en'
-import { BASE_API, orderPath, PASSWORD, USERNAME } from '../../config/env-data'
+import { PASSWORD, USERNAME } from '../../config/env-data'
 import { LoginPage } from '../../pom/pages/LoginPage'
 import { OrderPage } from '../../pom/pages/OrderPage'
 import { expect } from '@playwright/test'
-import { request } from 'node:http'
 
 test.describe('All tests', async () => {
   test('TL-17.1 signIn button disabled when incorrect data inserted', async ({ page }) => {
