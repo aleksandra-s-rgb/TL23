@@ -1,9 +1,10 @@
 import { test } from '../../fixtures/delivery.fixture'
 import { faker } from '@faker-js/faker/locale/en'
-import { PASSWORD, USERNAME } from '../../config/env-data'
+import { BASE_API, orderPath, PASSWORD, USERNAME } from '../../config/env-data'
 import { LoginPage } from '../../pom/pages/LoginPage'
 import { OrderPage } from '../../pom/pages/OrderPage'
 import { expect } from '@playwright/test'
+import { request } from 'node:http'
 
 test.describe('All tests', async () => {
   test('TL-17.1 signIn button disabled when incorrect data inserted', async ({ page }) => {
@@ -56,12 +57,19 @@ test.describe('All tests', async () => {
     await OrderCreation.usernameField.checkVisible()
     await OrderCreation.phoneField.checkVisible()
     await OrderCreation.commentField.checkVisible()
+    const responsePromise = OrderCreation.page.waitForResponse((response) => {
+      const url = new URL(response.url())
+      return response.request().method() === 'POST' && /\/orders\/?$/.test(url.pathname)
+    })
     await OrderCreation.createOrder('Alice', 55664738, 'Make an order')
-    const orderId: number = await OrderCreation.getOrderId()
-    const orderIdString: string = String(orderId)
+    const response = await responsePromise
+    const responseText = await response.text()
+    const responseBody = JSON.parse(responseText)
+    const orderId = responseBody.id
+
     await OrderCreation.closeOrderPopupButton.click()
     await OrderCreation.statusButton.click()
-    await OrderCreation.statusInput.fill(orderIdString)
+    await OrderCreation.statusInput.fill(String(orderId))
     await OrderCreation.trackButton.click()
 
     await expect(OrderCreation.page.getByTestId('customerName-value')).toHaveText('Alice')
