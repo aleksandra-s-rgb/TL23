@@ -4,6 +4,7 @@ import { Order } from '../atoms/Order'
 import { Error } from '../atoms/Error'
 import { AuthorizedPage } from './AuthorizedPage'
 import { Locator, Page } from '@playwright/test'
+import { SERVICE_URL } from '../../config/env-data'
 
 export class OrderPage extends AuthorizedPage {
   readonly page: Page
@@ -14,7 +15,6 @@ export class OrderPage extends AuthorizedPage {
   readonly orderPopup: Order
   readonly nameFieldError: Error
   readonly phoneFieldError: Error
-  readonly searchOrderInput: Input
   readonly searchButton: Button
   readonly notificationPopupText: Locator
   readonly statusInput: Input
@@ -32,7 +32,6 @@ export class OrderPage extends AuthorizedPage {
     this.orderPopup = new Order(page, 'orderSuccessfullyCreated-popup')
     this.nameFieldError = new Error(page, 'username-input-error')
     this.phoneFieldError = new Error(page, 'phone-input-error')
-    this.searchOrderInput = new Input(page, 'searchOrder-input')
     this.searchButton = new Button(page, 'searchOrder-submitButton')
     this.notificationPopupText = this.page.locator('span.notification-popup__text')
     this.statusInput = new Input(page, 'searchOrder-input')
@@ -51,6 +50,10 @@ export class OrderPage extends AuthorizedPage {
   }
 
   async getOrderId(): Promise<number> {
-    return Number((await(this.notificationPopupText.innerText())).split(':')[1].trim())
+    return Number((await this.notificationPopupText.innerText()).split(':')[1].trim())
+  }
+
+  async goto(): Promise<void> {
+    await this.page.goto(SERVICE_URL)
   }
 }

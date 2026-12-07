@@ -1,12 +1,11 @@
 import { expect, Locator, Page } from '@playwright/test'
-import { SERVICE_URL } from '../../config/env-data'
+import { SERVICE_URL} from '../../config/env-data'
 import { Button } from '../atoms/Button'
 import { Error } from '../atoms/Error'
 import { BasePage } from './BasePage'
 
-export class LoginPage extends BasePage{
+export class LoginPage extends BasePage {
   readonly page: Page
-  readonly url: string = SERVICE_URL
   readonly signInButton: Button
   readonly usernameField: Locator
   readonly passwordField: Locator
@@ -24,7 +23,7 @@ export class LoginPage extends BasePage{
   }
 
   async open(): Promise<void> {
-    await this.page.goto(this.url)
+    await this.page.goto(SERVICE_URL)
   }
 
   async signIn(username: string, password: string): Promise<void> {

@@ -1,9 +1,12 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from '../../fixtures/delivery.fixture'
 import { faker } from '@faker-js/faker/locale/en'
 import { LoginPage } from '../../pom/pages/LoginPage'
 import { OrderPage } from '../../pom/pages/OrderPage'
 import { NotFoundPage } from '../../pom/pages/NotFoundPage'
 import { ServerErrorPage } from '../../pom/pages/ServerErrorPage'
+import { DeliveredOrderPage } from '../../pom/pages/DeliveredOrderPage'
+import { deliveredOrderResponse } from '../../fixtures/test-data'
 
 const beUrl = 'https://backend.tallinn-learning.ee'
 const tempJWT =
@@ -15,15 +18,6 @@ const createdOrderResponse = {
   customerPhone: '1534564544',
   comment: 'comment',
   id: 21274,
-}
-
-const deliveredOrderResponse = {
-  status: 'DELIVERED',
-  courierId: null,
-  customerName: 'Delivered test order',
-  customerPhone: '5551234',
-  comment: 'Delivered order test',
-  id: 42424,
 }
 
 test.describe('All tests TL_22', async () => {
@@ -254,5 +248,25 @@ test.describe('All tests TL_22', async () => {
     await orderPage.statusInput.fill(createdOrderResponse.id)
     await orderPage.trackButton.click()
     await errorPage.checkServerErrorPageVisible()
+  })
+
+  test('TL-23.3 mocked delivered order status with fixture', async ({
+    OrderCreation,
+    deliveredOrderResponseMock,
+  }) => {
+    const deliveredOrderPage = new DeliveredOrderPage(OrderCreation.page)
+    await OrderCreation.statusButton.checkVisible(true)
+
+    await OrderCreation.statusButton.click()
+    await OrderCreation.statusInput.fill(deliveredOrderResponse.id)
+    await OrderCreation.trackButton.click()
+    console.log(`delivered order response id is ${deliveredOrderResponse.id}`)
+
+    await deliveredOrderPage.visibleOrderDetails()
+    await expect(OrderCreation.page.getByTestId('customerName-value')).toHaveText(
+      deliveredOrderResponse.customerName,
+    )
+    console.log(`customer name is ${deliveredOrderResponse.customerName}`)
+    await deliveredOrderPage.deliveredStatusCheck()
   })
 })
